@@ -10,8 +10,8 @@ lang: ja
 # --- URL ---
 # リポジトリ名が「ユーザー名.github.io」なら baseurl は空のまま。
 # それ以外(例: portfolio)なら baseurl: "/portfolio" にする。
-url: ""
-baseurl: "/ask.github.io"
+url: "https://askinoue.github.io"
+baseurl: ""
 
 # --- お問い合わせフォーム ---
 # https://formspree.io で無料フォームを作り、「/f/」の後ろのID(例: xyzabcd)を入れる。
