@@ -106,6 +106,7 @@ if (gal) {
 const cf = $('#cf');
 if (cf) cf.addEventListener('submit', async e => {
   e.preventDefault();
+  if (!cf.getAttribute('action')) return;
   const n = $('#c-name').value.trim(), m = $('#c-mail').value.trim(), t = $('#c-msg').value.trim(), err = $('#c-err');
   err.textContent = !n ? '氏名を入力してください' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? 'メールアドレスを確認してください' : !t ? '用件を入力してください' : '';
   if (err.textContent) return;

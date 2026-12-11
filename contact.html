@@ -7,8 +7,8 @@ permalink: /contact/
   <h2 class="sec">CONTACT</h2>
   <div class="txt"><p>お仕事・展示のご相談は、下のフォームからお送りください。</p></div>
 
-  {% if site.formspree_id != "" %}
-  <form class="cf" id="cf" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" novalidate>
+  {% assign ready = false %}{% if site.formspree_id and site.formspree_id != "" %}{% assign ready = true %}{% endif %}
+  <form class="cf" id="cf" action="{% if ready %}https://formspree.io/f/{{ site.formspree_id }}{% endif %}" method="POST" novalidate>
     <label for="c-name">氏名 <span class="req">必須</span></label>
     <input id="c-name" name="name" autocomplete="name" required maxlength="80">
     <label for="c-mail">メールアドレス <span class="req">必須</span></label>
@@ -17,13 +17,11 @@ permalink: /contact/
     <textarea id="c-msg" name="message" required maxlength="3000"></textarea>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <p class="err" id="c-err" role="alert"></p>
-    <button class="btn pri" type="submit">送信する</button>
+    <button class="btn pri" type="submit" {% unless ready %}disabled{% endunless %}>送信する</button>
+    {% unless ready %}<p class="note">送信機能は準備中です。</p>{% endunless %}
   </form>
   <div class="cf done" id="cdone" hidden role="status">
     <p class="big">送信しました。</p>
     <p>お問い合わせありがとうございます。内容を確認のうえ、ご連絡いたします。</p>
   </div>
-  {% else %}
-  <p class="note">お問い合わせフォームは準備中です。</p>
-  {% endif %}
 </div></main>

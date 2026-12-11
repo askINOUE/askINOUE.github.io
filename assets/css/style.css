@@ -92,7 +92,7 @@ a.it:hover h3{color:var(--red)}
 .cf .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .req{font-size:11px;color:var(--red);margin-left:6px}.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
 .btn{border:1px solid var(--ink);background:none;padding:10px 22px;min-height:48px;border-radius:999px;font-weight:700;margin-top:16px}
-.btn.pri{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.5;cursor:wait}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .done .big{font-size:24px;font-weight:700;margin:0 0 8px}
 
 /* ===== フッター ===== */
