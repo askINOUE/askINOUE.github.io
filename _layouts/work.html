@@ -16,7 +16,6 @@ layout: default
   <div class="cap en">{{ page.date | date: '%b %-d, %Y' }}</div>
   <h1 class="wt">{{ page.title }}</h1>
   {% if page.subtitle %}<div class="s">{{ page.subtitle }}</div>{% endif %}
-  {% if page.tags.size > 0 %}<div class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/works/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</div>{% endif %}
 
   <dl class="dl">
     {% if page.year %}<dt>Year</dt><dd>{{ page.year }}</dd>{% endif %}

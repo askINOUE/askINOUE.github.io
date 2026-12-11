@@ -3,13 +3,7 @@ layout: default
 title: WORKS
 ---
 {% assign works = site.works | sort: 'date' | reverse %}
-{% assign all = "" | split: "" %}{% for w in works %}{% for t in w.tags %}{% unless all contains t %}{% assign all = all | push: t %}{% endunless %}{% endfor %}{% endfor %}
 <main class="band"><div class="wrap">
   <h2 class="sec">WORKS</h2>
-  {% if all.size > 0 %}
-  <div class="filt" role="group" aria-label="タグで絞り込み">
-    <button class="tag" data-filter="" aria-pressed="true">ALL</button>{% for t in all %}<button class="tag" data-filter="{{ t | escape }}" aria-pressed="false">{{ t }}</button>{% endfor %}
-  </div>
-  {% endif %}
   <ul class="list" id="worklist">{% for w in works %}{% include work-row.html work=w %}{% else %}<li class="empty">まだ作品がありません。</li>{% endfor %}</ul>
 </div></main>

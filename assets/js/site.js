@@ -1,4 +1,4 @@
-// サイト全体の動き:目のカーソル / 仮サムネイル生成 / ホバー表示 / タグ絞り込み / ギャラリー / お問い合わせ送信
+// サイト全体の動き:目のカーソル / 仮サムネイル生成 / ホバー表示 / ギャラリー / お問い合わせ送信
 {
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,25 +69,6 @@ if (peek && matchMedia('(hover:hover)').matches) addEventListener('pointermove',
   peek.style.top = Math.min(e.clientY + 16, innerHeight - 200) + 'px';
   peek.classList.add('on');
 }, { passive: true });
-
-/* ---- WORKS のタグ絞り込み(?tag=〇〇) ---- */
-const list = $('#worklist');
-if (list) {
-  const apply = tag => {
-    for (const li of list.children) if (li.dataset.tags !== undefined) li.hidden = !!tag && !li.dataset.tags.split('|').includes(tag);
-    for (const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', b.dataset.filter === tag);
-  };
-  const init = new URLSearchParams(location.search).get('tag') || '';
-  apply(init);
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-filter]');
-    const t = e.target.closest('#worklist a.tag');
-    const tag = b ? b.dataset.filter : t ? (new URL(t.href).searchParams.get('tag') || '') : null;
-    if (tag === null) return;
-    e.preventDefault(); apply(tag);
-    history.replaceState(null, '', tag ? '?tag=' + encodeURIComponent(tag) : location.pathname);
-  });
-}
 
 /* ---- 作品ページのギャラリー ---- */
 const gal = $('#gal');
