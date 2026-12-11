@@ -8,8 +8,9 @@ permalink: /about/
 ## ABOUT
 {: .sec}
 
-**メディアアーティスト**
+**井上 あすか**
 
+2003年山口県生まれ
 
 
 ### Education
