@@ -16,7 +16,7 @@ baseurl: ""
 # --- お問い合わせフォーム ---
 # https://formspree.io で無料フォームを作り、「/f/」の後ろのID(例: xyzabcd)を入れる。
 # 空のままだとフォームは「準備中」表示になります。
-formspree_id: ""
+formspree_id: "mdezekda"
 
 # --- 作品(_works フォルダ) ---
 collections:
