@@ -10,8 +10,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#eeebe5;--sub:#8f8b85;--line:#2a2a2a;--accent-ink:#5fe6da;--grid:rgba(95,230,218,.07)}}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--bg);color:var(--ink);font:16px/1.8 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
-.en{font-family:Nunito,"Zen Maru Gothic",sans-serif}
+body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--bg);color:var(--ink);font:16px/1.8 Roboto,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif}
 h1,h2,h3{font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
@@ -39,18 +39,18 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .sns a:focus-visible{outline:3px solid #111;outline-offset:3px}
 
 /* ===== 見出し・一覧 ===== */
-h2.sec,.sec{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
-.more{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-weight:600;font-size:14px;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor}
+h2.sec,.sec{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+.more{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-weight:600;font-size:14px;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor}
 .more:hover{color:var(--accent-ink)}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .list li{border-bottom:1px solid var(--line)}.list li[hidden]{display:none}
 .list a.it{display:block;padding:16px 0}
-.it .d{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-size:13px;color:var(--sub)}
+.it .d{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-size:13px;color:var(--sub)}
 .it h3{font-size:clamp(18px,2.4vw,22px);transition:color .15s}.it .s{font-size:14px;color:var(--sub);font-weight:400}
 .it .note{margin-top:4px}
 a.it:hover h3{color:var(--accent-ink)}
 .tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin:-8px 0 16px}
-.tag{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:none;display:inline-flex;align-items:center;min-height:28px}
+.tag{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:none;display:inline-flex;align-items:center;min-height:28px}
 .tag:hover,.tag[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 20px}.filt .tag{min-height:36px}
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:6px;margin-bottom:48px}
@@ -72,7 +72,7 @@ a.it:hover h3{color:var(--accent-ink)}
 .wt+.s+.tags,.wt+.tags{margin-top:8px}
 .dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 20px;margin:28px 0;padding:20px 0;border-block:1px solid var(--line);font-size:15px}
 .dl:empty{padding:0;border-bottom:0}
-.dl dt{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-weight:600;font-size:13px;color:var(--sub);padding-top:2px}.dl dd{margin:0;white-space:pre-line}
+.dl dt{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-weight:600;font-size:13px;color:var(--sub);padding-top:2px}.dl dd{margin:0;white-space:pre-line}
 .txt{max-width:44em}.txt h2,.txt h3{font-size:20px;margin:28px 0 8px}.txt p{margin:0 0 1em}.txt a{text-decoration:underline}
 .txt img{max-width:100%;height:auto}
 .txt+.txt{margin-top:28px;padding-top:28px;border-top:1px dashed var(--line)}
@@ -80,20 +80,20 @@ a.it:hover h3{color:var(--accent-ink)}
 .vids video{width:100%;display:block;background:#000}
 .embed{position:relative;aspect-ratio:16/9;background:#000}.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 24px;border-top:1px solid var(--ink)}
-.pn a{padding:16px 0;min-height:44px}.pn a:last-child{text-align:right}.pn small{display:block;font-family:Nunito,"Zen Maru Gothic",sans-serif;color:var(--sub)}
+.pn a{padding:16px 0;min-height:44px}.pn a:last-child{text-align:right}.pn small{display:block;font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;color:var(--sub)}
 .pn a:hover b{color:var(--accent-ink)}
 .idxh{font-size:14px;color:var(--sub);margin-bottom:6px}
 .idx{columns:2 260px;font-size:14px;padding:0;list-style:none}.idx a{display:block;padding:6px 0}.idx a:hover,.idx [aria-current]{color:var(--accent-ink)}
 
 /* ===== ABOUT(年表) ===== */
-.about{max-width:48em}.about h3{font-family:Nunito,"Zen Maru Gothic",sans-serif;font-size:18px;margin:36px 0 8px}
+.about{max-width:48em}.about h3{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;font-size:18px;margin:36px 0 8px}
 .about table{border-collapse:collapse;width:100%}
 .about td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.about td:first-child{font-family:Nunito,"Zen Maru Gothic",sans-serif;width:5.5em;white-space:nowrap;color:var(--sub)}
+.about td:first-child{font-family:Nunito,Roboto,"Noto Sans JP",sans-serif;width:5.5em;white-space:nowrap;color:var(--sub)}
 
 /* ===== CONTACT ===== */
 .cf{max-width:36em;margin-top:28px}.cf label{display:block;font-weight:700;font-size:14px;margin:18px 0 6px}
-.cf input,.cf textarea{width:100%;font:16px/1.6 "Zen Maru Gothic",sans-serif;padding:12px;border:1px solid var(--sub);background:var(--bg);color:var(--ink);border-radius:0}
+.cf input,.cf textarea{width:100%;font:16px/1.6 Roboto,"Noto Sans JP",sans-serif;padding:12px;border:1px solid var(--sub);background:var(--bg);color:var(--ink);border-radius:0}
 .cf textarea{min-height:200px;resize:vertical}.cf input:focus,.cf textarea:focus{border-color:var(--accent-ink);outline:none}
 .cf .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .req{font-size:11px;color:var(--error);margin-left:6px}.err{color:var(--error);font-size:14px;min-height:1em;margin:8px 0 0}
@@ -117,4 +117,4 @@ html.eyecur input,html.eyecur textarea,html.eyecur select{cursor:text!important}
 .eyecursor svg{display:block;width:100%;height:100%;overflow:visible}
 
 /* ===== 見出しのフォント(WDXL Lubrifont JP N:太さは1種類のみ) ===== */
-h1,h2,h3,h2.sec,.hero h1,.it h3,.about h3,.top .name,footer .name{font-family:"WDXL Lubrifont JP N","Zen Maru Gothic",sans-serif;font-weight:400;font-synthesis:none}
+h1,h2,h3,h2.sec,.hero h1,.it h3,.about h3,.top .name,footer .name{font-family:"WDXL Lubrifont JP N",Roboto,"Noto Sans JP",sans-serif;font-weight:400;font-synthesis:none}
