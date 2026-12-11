@@ -1,0 +1,29 @@
+---
+layout: default
+title: CONTACT
+permalink: /contact/
+---
+<main class="band"><div class="wrap">
+  <h2 class="sec">CONTACT</h2>
+  <div class="txt"><p>お仕事・展示のご相談は、下のフォームからお送りください。</p></div>
+
+  {% if site.formspree_id != "" %}
+  <form class="cf" id="cf" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" novalidate>
+    <label for="c-name">氏名 <span class="req">必須</span></label>
+    <input id="c-name" name="name" autocomplete="name" required maxlength="80">
+    <label for="c-mail">メールアドレス <span class="req">必須</span></label>
+    <input id="c-mail" name="email" type="email" autocomplete="email" required maxlength="200">
+    <label for="c-msg">用件 <span class="req">必須</span></label>
+    <textarea id="c-msg" name="message" required maxlength="3000"></textarea>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="err" id="c-err" role="alert"></p>
+    <button class="btn pri" type="submit">送信する</button>
+  </form>
+  <div class="cf done" id="cdone" hidden role="status">
+    <p class="big">送信しました。</p>
+    <p>お問い合わせありがとうございます。内容を確認のうえ、ご連絡いたします。</p>
+  </div>
+  {% else %}
+  <p class="note">お問い合わせフォームは準備中です。</p>
+  {% endif %}
+</div></main>

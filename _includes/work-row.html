@@ -1,0 +1,8 @@
+{% assign w = include.work %}{% assign cover = w.images | first %}
+<li data-tags="{{ w.tags | join: '|' | escape }}">
+  <a class="it" href="{{ w.url | relative_url }}" {% if cover %}data-peek-img="{{ cover | relative_url }}"{% else %}data-peek-gen="{{ w.slug }}" data-hue="{{ w.hue }}"{% endif %}>
+    <div class="d">{{ w.date | date: '%b %-d, %Y' }}</div>
+    <h3>{{ w.title }}{% if w.subtitle %} <span class="s">{{ w.subtitle }}</span>{% endif %}</h3>
+  </a>
+  {% if w.tags.size > 0 %}<div class="tags">{% for t in w.tags %}<a class="tag" href="{{ '/works/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</div>{% endif %}
+</li>

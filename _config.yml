@@ -1,0 +1,36 @@
+# ===== サイトの基本設定 =====
+# ここを書き換えたら、変更をGitHubにpushすると数分で反映されます。
+
+title: INOUE
+name_ja: 井上
+role: メディア映像 / インタラクティブ作品
+description: メディア映像作家・井上のポートフォリオとブログ
+lang: ja
+
+# --- URL ---
+# リポジトリ名が「ユーザー名.github.io」なら baseurl は空のまま。
+# それ以外(例: portfolio)なら baseurl: "/portfolio" にする。
+url: ""
+baseurl: "/ask.github.io"
+
+# --- お問い合わせフォーム ---
+# https://formspree.io で無料フォームを作り、「/f/」の後ろのID(例: xyzabcd)を入れる。
+# 空のままだとフォームは「準備中」表示になります。
+formspree_id: ""
+
+# --- 作品(_works フォルダ) ---
+collections:
+  works:
+    output: true
+    permalink: /works/:name/
+
+defaults:
+  - scope: { path: "", type: works }
+    values: { layout: work }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+permalink: /blog/:year/:month/:day/:title/
+timezone: Asia/Tokyo
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

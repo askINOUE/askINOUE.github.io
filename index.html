@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign works = site.works | sort: 'date' | reverse %}
+<section class="hero" aria-label="トップ">
+  <canvas id="eyes" aria-hidden="true"></canvas>
+  <div class="t"><h1 class="en">{{ site.title }}</h1><br><p>{{ site.role }}</p></div>
+  <a class="arrow" href="#home-works" aria-label="下へスクロール"><svg viewBox="0 0 44 64" width="44" height="64"><path d="M22 4v52M8 42l14 14 14-14" fill="none" stroke="#111" stroke-width="3"/></svg></a>
+</section>
+
+<main class="band" id="home-works"><div class="wrap">
+  {% if works.size > 0 %}
+  <div class="feed">
+    {% for w in works limit: 8 %}<a href="{{ w.url | relative_url }}" aria-label="{{ w.title | escape }}">{% include thumb.html work=w %}</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 class="sec">WORKS <a class="more" href="{{ '/works/' | relative_url }}">MORE →</a></h2>
+  <ul class="list">{% for w in works limit: 5 %}{% include work-row.html work=w %}{% endfor %}</ul>
+
+  <h2 class="sec" style="margin-top:64px">BLOG <a class="more" href="{{ '/blog/' | relative_url }}">MORE →</a></h2>
+  <ul class="list">
+    {% for p in site.posts limit: 3 %}
+    <li><a class="it" href="{{ p.url | relative_url }}"><div class="d">{{ p.date | date: '%b %-d, %Y' }}</div><h3>{{ p.title }}</h3><div class="note">{{ p.excerpt | strip_html | truncate: 120 }}</div></a></li>
+    {% else %}<li class="empty">まだ記事がありません。</li>{% endfor %}
+  </ul>
+</div></main>

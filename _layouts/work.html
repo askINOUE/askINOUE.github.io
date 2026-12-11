@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% assign works = site.works | sort: 'date' | reverse %}
+<main class="band"><div class="wrap">
+  <div class="gal" id="gal" tabindex="0" aria-label="作品画像">
+    {% if page.images and page.images.size > 0 %}
+      {% for img in page.images %}<div><img src="{{ img | relative_url }}" alt="{{ page.title | escape }} {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"></div>{% endfor %}
+    {% else %}
+      {% for n in (0..2) %}<div>{% include thumb.html work=page n=n %}</div>{% endfor %}
+    {% endif %}
+  </div>
+  <div class="galnav"><a class="more" href="{{ '/works/' | relative_url }}">← WORKS</a><div class="b"><button data-gal="-1" aria-label="前の画像">←</button><button data-gal="1" aria-label="次の画像">→</button></div></div>
+
+  {% if page.caption %}<div class="cap">{{ page.caption }}</div>{% endif %}
+  <div class="cap en">{{ page.date | date: '%b %-d, %Y' }}</div>
+  <h1 class="wt">{{ page.title }}</h1>
+  {% if page.subtitle %}<div class="s">{{ page.subtitle }}</div>{% endif %}
+  {% if page.tags.size > 0 %}<div class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/works/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</div>{% endif %}
+
+  <dl class="dl">
+    {% if page.year %}<dt>Year</dt><dd>{{ page.year }}</dd>{% endif %}
+    {% if page.genre %}<dt>Genre</dt><dd>{{ page.genre }}</dd>{% endif %}
+    {% if page.medium %}<dt>Technique &amp; Medium</dt><dd>{{ page.medium }}</dd>{% endif %}
+    {% if page.duration %}<dt>Duration</dt><dd>{{ page.duration }}</dd>{% endif %}
+    {% if page.size %}<dt>Dimensions</dt><dd>{{ page.size }}</dd>{% endif %}
+    {% if page.credit %}<dt>Credit</dt><dd>{{ page.credit }}</dd>{% endif %}
+    {% if page.exhibitions %}<dt>Exhibitions</dt><dd>{{ page.exhibitions }}</dd>{% endif %}
+  </dl>
+
+  {% if page.body_en %}<div class="txt" lang="en">{{ page.body_en | markdownify }}</div>{% endif %}
+  <div class="txt">{{ content }}</div>
+
+  {% if page.videos and page.videos.size > 0 %}
+  <div class="vids">
+    {% for v in page.videos %}
+      {% if v contains 'youtube.com' or v contains 'youtu.be' or v contains 'vimeo.com' %}
+        {% assign vid = v | split: '/' | last | split: '=' | last | split: '?' | first %}
+        <div class="embed">{% if v contains 'vimeo.com' %}<iframe src="https://player.vimeo.com/video/{{ vid }}" allow="fullscreen; picture-in-picture" loading="lazy" title="動画"></iframe>{% else %}<iframe src="https://www.youtube-nocookie.com/embed/{{ vid }}" allow="fullscreen; picture-in-picture" loading="lazy" title="動画"></iframe>{% endif %}</div>
+      {% else %}
+        <video src="{{ v | relative_url }}" controls playsinline preload="metadata"></video>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% assign prev = nil %}{% assign next = nil %}
+  {% for w in works %}{% if w.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+  {% assign ni = i | minus: 1 %}{% assign pi = i | plus: 1 %}
+  {% if i > 0 %}{% assign next = works[ni] %}{% endif %}{% if pi < works.size %}{% assign prev = works[pi] %}{% endif %}
+  <nav class="pn" aria-label="前後の作品">
+    {% if prev %}<a href="{{ prev.url | relative_url }}"><small>← PREV</small><b>{{ prev.title }}</b></a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{{ next.url | relative_url }}"><small>NEXT →</small><b>{{ next.title }}</b></a>{% else %}<span></span>{% endif %}
+  </nav>
+
+  <h2 class="en idxh">ALL WORKS</h2>
+  <ul class="idx">{% for w in works %}<li><a href="{{ w.url | relative_url }}" {% if w.url == page.url %}aria-current="page"{% endif %}>{{ w.title }}</a></li>{% endfor %}</ul>
+</div></main>

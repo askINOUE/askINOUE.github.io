@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ja' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+{% if page.images and page.images.first %}<meta property="og:image" content="{{ page.images.first | absolute_url }}">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top en">
+  <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="メイン">
+    {% assign here = page.url %}
+    <a href="{{ '/about/' | relative_url }}" {% if here contains '/about' %}aria-current="page"{% endif %}>ABOUT</a>
+    <a href="{{ '/works/' | relative_url }}" {% if here contains '/works' %}aria-current="page"{% endif %}>WORKS</a>
+    <a href="{{ '/blog/' | relative_url }}" {% if here contains '/blog' %}aria-current="page"{% endif %}>BLOG</a>
+    <a href="{{ '/contact/' | relative_url }}" {% if here contains '/contact' %}aria-current="page"{% endif %}>CONTACT</a>
+  </nav>
+</header>
+
+{{ content }}
+
+<footer class="band en">
+  <span class="name">{{ site.title }}</span>
+  <nav aria-label="フッター">
+    <a href="{{ '/about/' | relative_url }}">ABOUT</a><a href="{{ '/works/' | relative_url }}">WORKS</a><a href="{{ '/blog/' | relative_url }}">BLOG</a><a href="{{ '/contact/' | relative_url }}">CONTACT</a>
+  </nav>
+  <span class="sub">© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+</footer>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

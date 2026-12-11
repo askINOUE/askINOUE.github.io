@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main class="band"><div class="wrap">
+  <a class="more" href="{{ '/blog/' | relative_url }}">← BLOG</a>
+  <div class="cap en" style="margin-top:20px">{{ page.date | date: '%b %-d, %Y' }}</div>
+  <h1 class="wt" style="margin-bottom:28px">{{ page.title }}</h1>
+  <div class="txt">{{ content }}</div>
+  <nav class="pn" aria-label="前後の記事">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← PREV</small><b>{{ page.previous.title }}</b></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>NEXT →</small><b>{{ page.next.title }}</b></a>{% else %}<span></span>{% endif %}
+  </nav>
+</div></main>

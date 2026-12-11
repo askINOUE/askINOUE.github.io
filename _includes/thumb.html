@@ -1,0 +1,1 @@
+{% assign w = include.work %}{% assign cover = w.images | first %}{% if cover %}<img src="{{ cover | relative_url }}" alt="{{ w.title | escape }}" loading="lazy">{% else %}<span class="gen" data-gen="{{ w.slug }}" data-hue="{{ w.hue }}" data-n="{{ include.n | default: 0 }}" role="img" aria-label="{{ w.title | escape }}"></span>{% endif %}

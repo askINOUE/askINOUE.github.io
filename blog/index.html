@@ -1,0 +1,12 @@
+---
+layout: default
+title: BLOG
+---
+<main class="band"><div class="wrap">
+  <h2 class="sec">BLOG</h2>
+  <ul class="list">
+    {% for p in site.posts %}
+    <li><a class="it" href="{{ p.url | relative_url }}"><div class="d">{{ p.date | date: '%b %-d, %Y' }}</div><h3>{{ p.title }}</h3><div class="note">{{ p.excerpt | strip_html | truncate: 120 }}</div></a></li>
+    {% else %}<li class="empty">まだ記事がありません。</li>{% endfor %}
+  </ul>
+</div></main>
