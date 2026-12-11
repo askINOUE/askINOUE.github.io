@@ -3,18 +3,7 @@ layout: default
 ---
 {% assign works = site.works | sort: 'date' | reverse %}
 <section class="hero" aria-label="トップ">
-  <span class="reg tl" aria-hidden="true"></span><span class="reg tr" aria-hidden="true"></span><span class="reg bl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
-  <div class="hud mono" aria-hidden="true"><span>EXPERIMENT LOG / {{ 'now' | date: '%Y' }}</span><span>X <b id="rx">0000</b> · Y <b id="ry">0000</b></span></div>
-  <svg class="inst" id="inst" viewBox="-110 -110 220 220" aria-hidden="true">
-    <circle r="100" class="ring dash spin"/>
-    <circle r="78" class="ring"/>
-    <g class="ticks">{% for i in (0..71) %}<line y1="-78" y2="{% assign m = i | modulo: 6 %}{% if m == 0 %}-66{% else %}-72{% endif %}" transform="rotate({{ i | times: 5 }})"/>{% endfor %}</g>
-    <circle r="46" class="ring dash spin rev"/>
-    <line x1="-104" x2="104" class="axis"/><line y1="-104" y2="104" class="axis"/>
-    <g id="needle"><line y2="-70" class="needle"/><circle cy="-70" r="5" class="tip"/></g>
-    <circle r="18" class="lens"/><circle r="7" class="core"/>
-  </svg>
-  <div class="t"><p class="kicker mono">No.{{ works.size | prepend: '000' | slice: -3, 3 }} — {{ site.name_ja }}</p><h1 class="en">{{ site.title }}</h1><br><p class="role">{{ site.role }}</p>
+  <div class="t"><h1 class="en">{{ site.title }}</h1><br><p>{{ site.role }}</p>
     {% if site.instagram != "" or site.youtube != "" %}
     <ul class="sns">
       {% if site.instagram and site.instagram != "" %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>{% endif %}
@@ -33,7 +22,7 @@ layout: default
   {% endif %}
 
   <h2 class="sec">WORKS <a class="more" href="{{ '/works/' | relative_url }}">MORE →</a></h2>
-  <ul class="list">{% for w in works limit: 5 %}{% assign num = works.size | minus: forloop.index0 %}{% include work-row.html work=w num=num %}{% endfor %}</ul>
+  <ul class="list">{% for w in works limit: 5 %}{% include work-row.html work=w %}{% endfor %}</ul>
 
   <h2 class="sec" style="margin-top:64px">BLOG <a class="more" href="{{ '/blog/' | relative_url }}">MORE →</a></h2>
   <ul class="list">

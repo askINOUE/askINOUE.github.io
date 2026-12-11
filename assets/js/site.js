@@ -41,20 +41,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0 } else run() });
 }
 
-/* ---- トップの計器:針がカーソルの方を指し、座標を表示 ---- */
-const inst = $('#inst');
-if (inst) {
-  const needle = $('#needle'), rx = $('#rx'), ry = $('#ry'); let ang = 0;
-  const pad = v => String(Math.max(0, Math.round(v))).padStart(4, '0');
-  addEventListener('pointermove', e => {
-    const r = inst.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    let a = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI + 90;
-    while (a - ang > 180) a -= 360; while (a - ang < -180) a += 360; ang = a;
-    needle.style.transform = `rotate(${ang}deg)`;
-    rx.textContent = pad(e.clientX); ry.textContent = pad(e.clientY + scrollY);
-  }, { passive: true });
-}
-
 /* ---- 画像がない作品の仮サムネイル ---- */
 const gen = (seed, hueIn, n = 0) => {
   let h = n * 977; for (const c of seed || 'x') h = (h * 31 + c.charCodeAt(0)) >>> 0;

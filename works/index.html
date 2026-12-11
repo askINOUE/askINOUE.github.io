@@ -11,5 +11,5 @@ title: WORKS
     <button class="tag" data-filter="" aria-pressed="true">ALL</button>{% for t in all %}<button class="tag" data-filter="{{ t | escape }}" aria-pressed="false">{{ t }}</button>{% endfor %}
   </div>
   {% endif %}
-  <ul class="list" id="worklist">{% for w in works %}{% assign num = works.size | minus: forloop.index0 %}{% include work-row.html work=w num=num %}{% else %}<li class="empty">まだ作品がありません。</li>{% endfor %}</ul>
+  <ul class="list" id="worklist">{% for w in works %}{% include work-row.html work=w %}{% else %}<li class="empty">まだ作品がありません。</li>{% endfor %}</ul>
 </div></main>
