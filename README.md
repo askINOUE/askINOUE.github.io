@@ -60,8 +60,8 @@ title: 記事のタイトル
 | サイト名・肩書き・フォームID | `_config.yml` |
 | プロフィール・経歴 | `about.md` |
 | お問い合わせの案内文 | `contact.html` |
-| 色・フォント・レイアウト | `assets/css/style.css`(先頭の `--red` がアクセント色) |
-| トップの目玉の動き | `assets/js/site.js` |
+| 色・フォント・レイアウト | `assets/css/style.css`(先頭の `--accent` がテーマカラー) |
+| 目のカーソルの動き | `assets/js/site.js` |
 | ヘッダー・フッター | `_layouts/default.html` |
 | 作品ページの並び | `_layouts/work.html` |
 

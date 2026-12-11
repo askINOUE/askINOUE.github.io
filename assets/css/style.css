@@ -2,9 +2,11 @@
 :root{
   color-scheme:light dark;
   --bg:#fff; --ink:#111; --sub:#777; --line:#e3e3e3;
-  --red:#ff3b1f;            /* アクセント色(トップの地色・ホバー) */
+  --accent:#2fd5c6;         /* テーマカラー(ターコイズ):トップの地色・塗り */
+  --accent-ink:#0b8a80;     /* テーマカラーの文字用(白地で読める濃さ) */
+  --error:#d93025;          /* 入力エラー */
 }
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#eeebe5;--sub:#8f8b85;--line:#2a2a2a}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#eeebe5;--sub:#8f8b85;--line:#2a2a2a;--accent-ink:#5fe6da}}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
@@ -12,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Goth
 h1,h2,h3{font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
 .sub,.note{color:var(--sub)}.note{font-size:13px}.empty{padding:24px 0;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -21,13 +23,12 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .top .name{font-weight:800;font-size:18px;margin-right:auto;padding:8px 0}
 .top nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .top nav a{font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
-.top nav a:hover,.top nav a[aria-current]{border-color:var(--red)}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--accent)}
 
 /* ===== トップの目玉ヒーロー ===== */
-.hero{position:relative;background:var(--red);color:#111;height:min(86vh,720px);overflow:hidden;display:grid;align-items:end}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero{position:relative;background:var(--accent);color:#111;height:min(64vh,560px);overflow:hidden;display:grid;align-items:end}
 .hero .t{position:relative;padding:clamp(24px,4vw,56px) max(5vw,16px);pointer-events:none}
-.hero h1{font-size:clamp(56px,13vw,170px);line-height:.9;font-weight:800;background:var(--red);display:inline;padding:0 .06em}
+.hero h1{font-size:clamp(56px,13vw,170px);line-height:.9;font-weight:800;display:inline;padding:0 .06em}
 .hero p{margin:12px 0 0;display:inline-block;background:#111;color:#fff;padding:2px 10px;font-weight:700}
 .arrow{position:absolute;right:max(5vw,16px);bottom:clamp(24px,4vw,56px);width:44px;height:64px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
@@ -35,14 +36,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 /* ===== 見出し・一覧 ===== */
 h2.sec,.sec{font-family:Archivo,sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
 .more{font-family:Archivo,sans-serif;font-weight:600;font-size:14px;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor}
-.more:hover{color:var(--red)}
+.more:hover{color:var(--accent-ink)}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .list li{border-bottom:1px solid var(--line)}.list li[hidden]{display:none}
 .list a.it{display:block;padding:16px 0}
 .it .d{font-family:Archivo,sans-serif;font-size:13px;color:var(--sub)}
 .it h3{font-size:clamp(18px,2.4vw,22px);transition:color .15s}.it .s{font-size:14px;color:var(--sub);font-weight:400}
 .it .note{margin-top:4px}
-a.it:hover h3{color:var(--red)}
+a.it:hover h3{color:var(--accent-ink)}
 .tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin:-8px 0 16px}
 .tag{font-family:Archivo,sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:none;display:inline-flex;align-items:center;min-height:28px}
 .tag:hover,.tag[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -75,9 +76,9 @@ a.it:hover h3{color:var(--red)}
 .embed{position:relative;aspect-ratio:16/9;background:#000}.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 24px;border-top:1px solid var(--ink)}
 .pn a{padding:16px 0;min-height:44px}.pn a:last-child{text-align:right}.pn small{display:block;font-family:Archivo,sans-serif;color:var(--sub)}
-.pn a:hover b{color:var(--red)}
+.pn a:hover b{color:var(--accent-ink)}
 .idxh{font-size:14px;color:var(--sub);margin-bottom:6px}
-.idx{columns:2 260px;font-size:14px;padding:0;list-style:none}.idx a{display:block;padding:6px 0}.idx a:hover,.idx [aria-current]{color:var(--red)}
+.idx{columns:2 260px;font-size:14px;padding:0;list-style:none}.idx a{display:block;padding:6px 0}.idx a:hover,.idx [aria-current]{color:var(--accent-ink)}
 
 /* ===== ABOUT(年表) ===== */
 .about{max-width:48em}.about h3{font-family:Archivo,sans-serif;font-size:18px;margin:36px 0 8px}
@@ -88,9 +89,9 @@ a.it:hover h3{color:var(--red)}
 /* ===== CONTACT ===== */
 .cf{max-width:36em;margin-top:28px}.cf label{display:block;font-weight:700;font-size:14px;margin:18px 0 6px}
 .cf input,.cf textarea{width:100%;font:16px/1.6 "Zen Kaku Gothic New",sans-serif;padding:12px;border:1px solid var(--sub);background:var(--bg);color:var(--ink);border-radius:0}
-.cf textarea{min-height:200px;resize:vertical}.cf input:focus,.cf textarea:focus{border-color:var(--red);outline:none}
+.cf textarea{min-height:200px;resize:vertical}.cf input:focus,.cf textarea:focus{border-color:var(--accent-ink);outline:none}
 .cf .hp{position:absolute;left:-9999px;width:1px;height:1px}
-.req{font-size:11px;color:var(--red);margin-left:6px}.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
+.req{font-size:11px;color:var(--error);margin-left:6px}.err{color:var(--error);font-size:14px;min-height:1em;margin:8px 0 0}
 .btn{border:1px solid var(--ink);background:none;padding:10px 22px;min-height:48px;border-radius:999px;font-weight:700;margin-top:16px}
 .btn.pri{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .done .big{font-size:24px;font-weight:700;margin:0 0 8px}
@@ -98,6 +99,14 @@ a.it:hover h3{color:var(--red)}
 /* ===== フッター ===== */
 footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:14px}
 footer .name{font-weight:800;margin-right:auto}footer nav{display:flex;flex-wrap:wrap;gap:0 18px}
-footer nav a{min-height:44px;display:inline-flex;align-items:center}footer nav a:hover{color:var(--red)}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}footer nav a:hover{color:var(--accent-ink)}
 
 @media(max-width:600px){.dl{grid-template-columns:1fr}.dl dd{margin-bottom:8px}}
+
+/* ===== 目のカーソル(マウス操作の端末だけ) ===== */
+html.eyecur,html.eyecur *{cursor:none!important}
+html.eyecur input,html.eyecur textarea,html.eyecur select{cursor:text!important}
+.eyecursor{position:fixed;left:0;top:0;z-index:9999;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;transition:width .18s,height .18s,margin .18s,opacity .15s}
+.eyecursor.big{width:52px;height:52px;margin:-26px 0 0 -26px}
+.eyecursor.off{opacity:0}
+.eyecursor svg{display:block;width:100%;height:100%;overflow:visible}

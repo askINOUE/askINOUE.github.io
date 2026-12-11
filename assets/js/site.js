@@ -1,49 +1,44 @@
-// サイト全体の動き:目玉ヒーロー / 仮サムネイル生成 / ホバー表示 / タグ絞り込み / ギャラリー / お問い合わせ送信
+// サイト全体の動き:目のカーソル / 仮サムネイル生成 / ホバー表示 / タグ絞り込み / ギャラリー / お問い合わせ送信
 {
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---- 目玉ヒーロー(トップページのみ) ---- */
-const cv = $('#eyes');
-if (cv) {
-  const cx = cv.getContext('2d');
-  let eyes = [], W = 0, H = 0, px = -1, py = -1, vis = false, running = false;
-  const layout = () => {
-    const r = cv.getBoundingClientRect(); if (!r.width) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const s = W < 600 ? 64 : 92; eyes = []; let row = 0;
-    for (let y = s * .6; y < H + s; y += s * .82, row++)
-      for (let x = (row % 2 ? s / 2 : 0) + s * .3; x < W + s; x += s) {
-        const k = .55 + ((x * 7 + y * 13) % 37) / 37 * .5;
-        eyes.push({ x, y, r: s * .32 * k, b: 0, n: Math.random() * 400 });
-      }
-    if (px < 0) { px = W * .7; py = H * .3 }
-    draw();
+/* ---- 目のカーソル(マウス操作の端末だけ) ---- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.documentElement.classList.add('eyecur');
+  const el = document.createElement('div'); el.className = 'eyecursor off'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<svg viewBox="-20 -20 40 40"><g id="eyeLid"><ellipse rx="17" ry="17" fill="#fff" stroke="#111" stroke-width="2.5"/>' +
+    '<clipPath id="eyeClip"><ellipse rx="16" ry="16"/></clipPath><g clip-path="url(#eyeClip)"><g id="eyePupil"><circle r="8.5" fill="#111"/><circle cx="-3" cy="-3.2" r="2.4" fill="#fff"/></g></g></g></svg>';
+  document.body.append(el);
+  const lid = el.querySelector('ellipse'), clip = el.querySelector('#eyeClip ellipse'), pupil = el.querySelector('#eyePupil');
+  let x = -100, y = -100, vx = 0, vy = 0, lx = 0, ly = 0, open = 1, blinkT = 0, next = performance.now() + 2500, down = false, raf = 0;
+  const tick = t => {
+    raf = 0;
+    // 動いた方向に黒目を寄せ、止まると中央へ戻る
+    lx += (Math.max(-1, Math.min(1, vx / 14)) * 7 - lx) * .25; ly += (Math.max(-1, Math.min(1, vy / 14)) * 7 - ly) * .25;
+    vx *= .8; vy *= .8;
+    if (!reduce && t > next) { blinkT = t; next = t + 2500 + Math.random() * 4000 }
+    const b = t - blinkT < 180 ? Math.sin((t - blinkT) / 180 * Math.PI) : 0;
+    open = down ? .35 : 1 - b * .92;
+    lid.setAttribute('ry', 17 * open); clip.setAttribute('ry', 16 * open);
+    pupil.setAttribute('transform', `translate(${lx.toFixed(2)} ${ly.toFixed(2)})`);
+    el.style.transform = `translate(${x}px,${y}px)`;
+    if (Math.abs(lx) > .05 || Math.abs(ly) > .05 || b > 0 || !reduce) raf = requestAnimationFrame(tick);
   };
-  const draw = () => {
-    cx.clearRect(0, 0, W, H);
-    for (const e of eyes) {
-      if (!reduce) { if (--e.n < 0) { e.b = 1; e.n = 200 + Math.random() * 500 } if (e.b > 0) e.b = Math.max(0, e.b - .08) }
-      const o = Math.max(1 - Math.sin(e.b * Math.PI), .08);
-      cx.save(); cx.translate(e.x, e.y);
-      cx.fillStyle = 'rgba(17,17,17,.18)'; cx.beginPath(); cx.ellipse(3, 4, e.r, e.r * o, 0, 0, 7); cx.fill();
-      cx.fillStyle = '#fff'; cx.strokeStyle = '#111'; cx.lineWidth = 2.5; cx.beginPath(); cx.ellipse(0, 0, e.r, e.r * o, 0, 0, 7); cx.fill(); cx.stroke();
-      if (o > .25) {
-        const a = Math.atan2(py - e.y, px - e.x), d = Math.min(Math.hypot(px - e.x, py - e.y) / 8, e.r * .42);
-        cx.beginPath(); cx.ellipse(0, 0, e.r, e.r * o, 0, 0, 7); cx.clip();
-        cx.fillStyle = '#111'; cx.beginPath(); cx.arc(Math.cos(a) * d, Math.sin(a) * d, e.r * .46, 0, 7); cx.fill();
-        cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(Math.cos(a) * d - e.r * .14, Math.sin(a) * d - e.r * .16, e.r * .12, 0, 7); cx.fill();
-      }
-      cx.restore();
-    }
-  };
-  const loop = () => { draw(); if (vis && !document.hidden) requestAnimationFrame(loop); else running = false };
-  const kick = () => { if (reduce) { draw(); return } if (vis && !running) { running = true; requestAnimationFrame(loop) } };
-  const eyeRO = new ResizeObserver(layout); eyeRO.observe(cv);
-  const eyeIO = new IntersectionObserver(es => { vis = es[0].isIntersecting; kick() }); eyeIO.observe(cv);
-  addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; if (reduce) draw() }, { passive: true });
-  document.addEventListener('visibilitychange', kick);
+  const run = () => { if (!raf) raf = requestAnimationFrame(tick) };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    vx += e.clientX - x; vy += e.clientY - y; x = e.clientX; y = e.clientY;
+    const field = e.target.closest('input,textarea,select');
+    el.classList.toggle('off', !!field);
+    el.classList.toggle('big', !field && !!e.target.closest('a,button,[data-filter],[data-gal]'));
+    run();
+  }, { passive: true });
+  addEventListener('pointerdown', () => { down = true; run() });
+  addEventListener('pointerup', () => { down = false; run() });
+  document.addEventListener('mouseleave', () => el.classList.add('off'));
+  document.addEventListener('mouseenter', () => el.classList.remove('off'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0 } else run() });
 }
 
 /* ---- 画像がない作品の仮サムネイル ---- */
