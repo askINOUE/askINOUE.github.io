@@ -15,8 +15,8 @@ baseurl: ""
 
 # --- SNS(ホームのアイコン) ---
 # プロフィールページのURLを入れると、ホームにアイコンが表示されます。空なら非表示。
-instagram: ""   # 例: https://www.instagram.com/アカウント名/
-youtube: ""     # 例: https://www.youtube.com/@チャンネル名
+instagram: "https://www.instagram.com/ask_inoue/"   # 例: https://www.instagram.com/アカウント名/
+youtube: "https://www.youtube.com/@asukainoue1249"     # 例: https://www.youtube.com/@チャンネル名
 
 # --- お問い合わせフォーム ---
 # https://formspree.io で無料フォームを作り、「/f/」の後ろのID(例: xyzabcd)を入れる。
