@@ -4,8 +4,9 @@ layout: default
 {% assign works = site.works | sort: 'date' | reverse %}
 <section class="hero" aria-label="トップ">
   <div class="t">
-    <div class="namerow">
-      <h1 class="en">{{ site.title }}</h1>
+    <h1 class="en">{{ site.title }}</h1>
+    <div class="rolerow">
+      <p>{{ site.role }}</p>
       {% if site.instagram != "" or site.youtube != "" %}
       <ul class="sns" aria-label="SNS">
         {% if site.instagram and site.instagram != "" %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram(新しいタブで開く)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>{% endif %}
@@ -13,7 +14,6 @@ layout: default
       </ul>
       {% endif %}
     </div>
-    <p>{{ site.role }}</p>
   </div>
   <a class="arrow" href="#home-works" aria-label="下へスクロール"><svg viewBox="0 0 44 64" width="44" height="64"><path d="M22 4v52M8 42l14 14 14-14" fill="none" stroke="#111" stroke-width="3"/></svg></a>
 </section>
