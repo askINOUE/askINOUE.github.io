@@ -4,7 +4,7 @@
 title: Asuka INOUE
 name_ja: 井上 あすか
 role: インタラクティブ・インスタレーション / ビデオ・アート
-description: ポートフォリオとブログ
+description: 井上あすか(Asuka INOUE)のポートフォリオ。インタラクティブ・インスタレーションとビデオ・アートの作品と制作ブログ。
 lang: ja
 
 # --- URL ---
@@ -37,5 +37,19 @@ defaults:
 
 permalink: /blog/:year/:month/:day/:title/
 timezone: Asia/Tokyo
+
+# --- 検索エンジン向け ---
+plugins:
+  - jekyll-sitemap      # sitemap.xml を自動で作る
+  - jekyll-seo-tag      # タイトル・説明・SNSカード用のタグを自動で入れる
+author: 井上あすか
+social:
+  name: 井上あすか
+  links:
+    - https://www.instagram.com/ask_inoue/
+    - https://www.youtube.com/@asukainoue1249
+# Google Search Console の「HTMLタグ」で出る content="〇〇" の〇〇を入れ、下の2行の # を外す
+# webmaster_verifications:
+#   google: "ここにコード"
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
