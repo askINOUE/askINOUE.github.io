@@ -120,3 +120,19 @@ html.eyecur input,html.eyecur textarea,html.eyecur select{cursor:text!important}
 
 /* ===== 見出しのフォント(WDXL Lubrifont JP N:太さは1種類のみ) ===== */
 h1,h2,h3,h2.sec,.hero h1,.it h3,.about h3,.top .name,footer .name{font-family:"WDXL Lubrifont JP N",Roboto,"Noto Sans JP",sans-serif;font-weight:400;font-synthesis:none}
+
+/* ===== ブログのコメント欄 ===== */
+.cm{margin-top:56px;padding-top:24px;border-top:1px solid var(--ink);max-width:44em}
+.cmh{font-size:24px;margin-bottom:12px}.cmc{font-family:Nunito,sans-serif;font-size:15px;color:var(--sub);font-weight:400}
+.cml{list-style:none;margin:0;padding:0}
+.cml li{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.cml li:target{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.cml .hd{font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:0 10px}
+.cml .no{font-family:Nunito,sans-serif;font-weight:700;color:var(--ink)}
+.cml .nm{color:var(--accent-ink);font-weight:700}
+.cml .bd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cml .bd a{color:var(--accent-ink);text-decoration:underline}
+.cml .gone .bd{color:var(--sub);font-style:italic}
+.cmf{margin-top:20px}.cmf textarea{min-height:120px}
+.cmf .opt{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
+.cmf .cf-turnstile{margin-top:16px;min-height:65px}

@@ -23,6 +23,12 @@ youtube: "https://www.youtube.com/@asukainoue1249"     # 例: https://www.youtub
 # 空のままだとフォームは「準備中」表示になります。
 formspree_id: "mdezekda"
 
+# --- ブログのコメント欄 ---
+# Cloudflare Worker の URL(例: https://blog-comments.xxxx.workers.dev)と
+# Turnstile のサイトキーを入れるとコメント欄が表示されます。手順は README.md。
+comments_api: ""
+turnstile_sitekey: ""
+
 # --- 作品(_works フォルダ) ---
 collections:
   works:
@@ -52,4 +58,4 @@ social:
 webmaster_verifications:
   google: "cfypM81aoLJ2mYVz7DelBaN-KUAYsfpb9isn8e_KsIM"
 markdown: kramdown
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, cloudflare]

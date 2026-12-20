@@ -6,6 +6,23 @@ layout: default
   <div class="cap en" style="margin-top:20px">{{ page.date | date: '%b %-d, %Y' }}</div>
   <h1 class="wt" style="margin-bottom:28px">{{ page.title }}</h1>
   <div class="txt">{{ content }}</div>
+
+  {% if site.comments_api and site.comments_api != "" %}
+  <section class="cm" id="comments" data-api="{{ site.comments_api }}" data-post="{{ page.url }}" aria-labelledby="cmTitle">
+    <h2 class="cmh en" id="cmTitle">COMMENTS <span class="cmc" id="cmCount"></span></h2>
+    <ol class="cml" id="cmList"><li class="empty">読み込み中…</li></ol>
+    <form class="cf cmf" id="cmForm" novalidate>
+      <label for="cm-name">名前 <span class="opt">空欄なら「名無しさん」</span></label>
+      <input id="cm-name" maxlength="30" autocomplete="nickname">
+      <label for="cm-body">本文 <span class="req">必須</span></label>
+      <textarea id="cm-body" maxlength="1000" required placeholder="「>>1」と書くと、1番のコメントへのリンクになります"></textarea>
+      <div class="cf-turnstile" data-sitekey="{{ site.turnstile_sitekey }}" data-language="ja" data-size="flexible"></div>
+      <p class="err" id="cmErr" role="alert"></p>
+      <button class="btn pri" type="submit">書き込む</button>
+    </form>
+  </section>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {% endif %}
   <nav class="pn" aria-label="前後の記事">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← PREV</small><b>{{ page.previous.title }}</b></a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>NEXT →</small><b>{{ page.next.title }}</b></a>{% else %}<span></span>{% endif %}

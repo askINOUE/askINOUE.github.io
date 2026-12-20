@@ -75,3 +75,29 @@ bundle exec jekyll serve
 ```
 
 → http://localhost:4000 で確認できます。
+
+## ブログのコメント欄(Cloudflare)
+
+コメントは Cloudflare(無料)に保存し、投稿があるとスマホの通知アプリ「ntfy」に届きます。
+`_config.yml` の `comments_api` と `turnstile_sitekey` を入れるまで、コメント欄は表示されません。
+
+1. **Cloudflare に登録**:https://dash.cloudflare.com/sign-up
+2. **Turnstile(人間確認)を作る**:左メニュー「Turnstile」→「ウィジェットを追加」
+   - ホスト名に `askinoue.github.io` を追加 → 作成
+   - 表示された **サイトキー** と **シークレットキー** を控える
+3. **保存場所(KV)を作る**:「ストレージとデータベース」→「Workers KV」→「作成」→ 名前 `COMMENTS`
+4. **Worker を作る**:「Workers & Pages」→「作成」→「Hello World から始める」→ 名前 `blog-comments` → デプロイ
+   - 「コードを編集」で中身を全部消し、`cloudflare/comments-worker.js` の中身を貼り付けて「デプロイ」
+5. **Worker の設定**(Worker の「設定」タブ)
+   - バインディング → 追加 → KV 名前空間:変数名 `COMMENTS`、名前空間 `COMMENTS`
+   - 変数とシークレット → 追加
+     - `ALLOWED_ORIGIN`(テキスト):`https://askinoue.github.io`
+     - `TURNSTILE_SECRET`(シークレット):手順2のシークレットキー
+     - `DELETE_SECRET`(シークレット):長いランダムな英数字
+     - `NTFY_TOPIC`(シークレット):他人に推測されない長いトピック名
+6. **通知アプリ**:スマホに「ntfy」アプリを入れ、「+」→ 手順5の `NTFY_TOPIC` と同じ名前を購読
+7. **サイトに設定**:`_config.yml` の `comments_api` に Worker の URL(`https://blog-comments.〇〇.workers.dev`)、`turnstile_sitekey` にサイトキーを入れる
+
+### コメントを消したいとき
+
+通知の「削除する」ボタンから確認画面を開いて削除できます(削除したコメントは「このコメントは削除されました」と表示)。

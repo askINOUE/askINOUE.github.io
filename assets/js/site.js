@@ -95,4 +95,51 @@ if (cf) cf.addEventListener('submit', async e => {
     err.textContent = '送信できませんでした。時間をおいてもう一度お試しください。';
   } finally { btn.disabled = false; btn.textContent = '送信する' }
 });
+
+/* ---- ブログのコメント欄 ---- */
+const cm = $('#comments');
+if (cm) {
+  const api = cm.dataset.api.replace(/\/$/, ''), post = cm.dataset.post;
+  const list = $('#cmList'), form = $('#cmForm'), err = $('#cmErr'), count = $('#cmCount');
+  const nameIn = $('#cm-name'), bodyIn = $('#cm-body');
+  const W = ['日', '月', '火', '水', '木', '金', '土'];
+  const fmt = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}(${W[d.getDay()]}) ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}` };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 本文:エスケープしてから「>>数字」と https:// のURLだけリンクにする
+  const rich = t => esc(t).replace(/&gt;&gt;(\d{1,4})/g, '<a href="#c$1">&gt;&gt;$1</a>')
+    .replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener nofollow ugc">$1</a>');
+  const render = cs => {
+    const live = cs.filter(c => !c.deleted).length;
+    count.textContent = live ? `(${live})` : '';
+    list.innerHTML = cs.length ? cs.map(c => c.deleted
+      ? `<li id="c${c.n}" class="gone"><div class="hd"><span class="no">${c.n}</span></div><p class="bd">このコメントは削除されました</p></li>`
+      : `<li id="c${c.n}"><div class="hd"><span class="no">${c.n}</span><span class="nm">${esc(c.name)}</span><time datetime="${esc(c.time)}">${fmt(c.time)}</time></div><p class="bd">${rich(c.body)}</p></li>`).join('')
+      : '<li class="empty">まだコメントはありません。最初の書き込みをどうぞ。</li>';
+  };
+  fetch(`${api}/comments?post=${encodeURIComponent(post)}`).then(r => r.json()).then(d => {
+    render(d.comments || []);
+    if (/^#c\d+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }).catch(() => { list.innerHTML = '<li class="empty">コメントを読み込めませんでした。</li>' });
+
+  try { nameIn.value = localStorage.getItem('cmName') || '' } catch (e) {}
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const body = bodyIn.value.trim();
+    const token = form.querySelector('[name="cf-turnstile-response"]')?.value || '';
+    if (!body) { err.textContent = '本文を入力してください'; return }
+    if (!token) { err.textContent = '「人間であることを確認」のチェックが終わるまでお待ちください'; return }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '送信中…';
+    try {
+      const r = await fetch(`${api}/comments`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ post, name: nameIn.value.trim(), body, token }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || '送信できませんでした');
+      render(d.comments || []); bodyIn.value = '';
+      try { localStorage.setItem('cmName', nameIn.value.trim()) } catch (e) {}
+      list.lastElementChild?.scrollIntoView({ block: 'center' });
+    } catch (x) { err.textContent = x.message || '送信できませんでした' }
+    finally { btn.disabled = false; btn.textContent = '書き込む'; try { window.turnstile?.reset() } catch (e) {} }
+  });
+}
 }
