@@ -27,7 +27,7 @@ formspree_id: "mdezekda"
 # Cloudflare Worker の URL(例: https://blog-comments.xxxx.workers.dev)と
 # Turnstile のサイトキーを入れるとコメント欄が表示されます。手順は README.md。
 comments_api: ""
-turnstile_sitekey: ""
+turnstile_sitekey: "0x4AAAAAAG8TXmtU8wcuCqoq"
 
 # --- 作品(_works フォルダ) ---
 collections:
